@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CursedSpeech</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <p class="eyebrow">CursedSpeech</p>
+        <h1>Конвертер текста в стилизованный Unicode</h1>
+        <p class="description">
+          Вставь обычный текст, выбери стиль, настрой внешний вид и скачай результат
+          как текст или картинку.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Конвертер текста">
+        <div class="panel">
+          <div class="panel-header">
+            <label for="sourceText">Исходный текст</label>
+            <button id="clearButton" type="button" class="ghost">Очистить</button>
+          </div>
+          <textarea
+            id="sourceText"
+            spellcheck="false"
+            placeholder="ВВЕДИТЕ СВОЙ ТЕКСТ"
+          ></textarea>
+        </div>
+
+        <div class="controls" aria-label="Настройки">
+          <label class="select-label" for="preset">
+            <span>Стиль</span>
+            <select id="preset">
+              <option value="soft">Мягкий</option>
+              <option value="example" selected>Средний</option>
+              <option value="hard">Жесткий</option>
+              <option value="cursed">Проклятый</option>
+            </select>
+          </label>
+
+          <label class="range-label" for="intensity">
+            <span>Сила стилизации</span>
+            <output id="intensityValue" for="intensity">100%</output>
+          </label>
+          <input id="intensity" type="range" min="0" max="1" step="0.05" value="1" />
+
+          <label class="select-label" for="decoration">
+            <span>Украшение</span>
+            <select id="decoration">
+              <option value="random">Случайная</option>
+              <option value="blocks">▣†▣▣☾▣†▣▣</option>
+              <option value="moons">☾ † ☽ † ☾ † ☽</option>
+              <option value="crosses">✧ † ✧ † ✧ † ✧</option>
+              <option value="runes">ᛝ † ᚱ ᛟ ☾ ᛟ ᚱ † ᛝ</option>
+              <option value="none">Без украшения</option>
+            </select>
+          </label>
+
+          <button id="convertButton" type="button">Переделать</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <label for="resultText">Результат</label>
+            <div class="actions">
+              <button id="copyButton" type="button" class="ghost">Скопировать</button>
+              <button id="downloadButton" type="button" class="ghost">Скачать .txt</button>
+            </div>
+          </div>
+          <textarea id="resultText" spellcheck="false" readonly></textarea>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="tools-grid" aria-label="Расширенные настройки">
+        <section class="tool-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow small">Preview</p>
+              <h2>Оформление картинки</h2>
+            </div>
+            <button id="downloadPngButton" type="button">Скачать PNG</button>
+          </div>
+
+          <div id="previewBlock" class="preview-block" aria-label="Preview результата">
+            <pre id="previewText"></pre>
+          </div>
+
+          <div class="appearance-grid">
+            <label>
+              <span>Цвет текста</span>
+              <input id="textColor" type="color" value="#f4f4f5" />
+            </label>
+            <label>
+              <span>Цвет фона</span>
+              <input id="backgroundColor" type="color" value="#202028" />
+            </label>
+            <label>
+              <span>Размер шрифта</span>
+              <input id="fontSize" type="range" min="18" max="56" step="1" value="32" />
+              <output id="fontSizeValue" for="fontSize">32px</output>
+            </label>
+            <label>
+              <span>Ширина блока</span>
+              <input id="blockWidth" type="range" min="420" max="1100" step="20" value="720" />
+              <output id="blockWidthValue" for="blockWidth">720px</output>
+            </label>
+            <label>
+              <span>Межстрочный интервал</span>
+              <input id="lineHeight" type="range" min="1" max="2" step="0.05" value="1.35" />
+              <output id="lineHeightValue" for="lineHeight">1.35</output>
+            </label>
+          </div>
+        </section>
+
+        <section class="tool-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow small">Dictionary</p>
+              <h2>Редактор замен</h2>
+            </div>
+          </div>
+
+          <div class="editor-grid">
+            <label class="select-label" for="letterSelect">
+              <span>Буква</span>
+              <select id="letterSelect"></select>
+            </label>
+            <label class="select-label editor-field" for="replacementInput">
+              <span>Варианты через запятую</span>
+              <input id="replacementInput" type="text" />
+            </label>
+          </div>
+
+          <div class="actions left">
+            <button id="saveLetterButton" type="button">Сохранить</button>
+            <button id="resetLetterButton" type="button" class="ghost">Сбросить букву</button>
+            <button id="resetAllButton" type="button" class="ghost">Сбросить все</button>
+          </div>
+          <p class="hint">
+            Пользовательские варианты сохраняются в браузере и переопределяют текущий
+            пресет для выбранной буквы.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
